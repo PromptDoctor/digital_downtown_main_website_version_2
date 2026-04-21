@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Downtown Main — St. Louis Web Agency</title>
+  <meta name="description" content="Digital Downtown Main builds tailor-made, SEO and GEO-optimized websites for St. Louis small businesses. Hand-coded, conversion-ready, and live in 48 hours. Book a free consultation today.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { overflow-x: hidden; -webkit-font-smoothing: antialiased; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    input, button, textarea, select { font-family: inherit; }
+
+    @keyframes scrollPulse { 0%,100%{opacity:1;transform:scaleY(1) translateX(-50%)} 50%{opacity:.3;transform:scaleY(.6) translateX(-50%)} }
+    @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+    @keyframes rayFloat { 0%,100%{opacity:.06;transform:rotate(-25deg) translateY(0)} 50%{opacity:.13;transform:rotate(-25deg) translateY(-40px)} }
+    @keyframes pulseDot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:.5} }
+    @keyframes slidIn { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes kenBurns { 0%{transform:scale(1)} 100%{transform:scale(1.07)} }
+    @keyframes faqOpen { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:none} }
+    @keyframes mobileMenuIn { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:none} }
+
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.72s cubic-bezier(.4,0,.2,1), transform 0.72s cubic-bezier(.4,0,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.32s; }
+    .reveal-delay-4 { transition-delay: 0.44s; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+      .contact-form-col { position: static !important; }
+      .stats-grid { grid-template-columns: 1fr !important; }
+      .services-band { grid-template-columns: 1fr !important; }
+      .ai-band { grid-template-columns: 1fr !important; }
+      .how-steps { flex-direction: column !important; align-items: center !important; }
+      .how-connector { display: none !important; }
+      .logo-strip { flex-wrap: wrap !important; gap: 10px 16px !important; justify-content: center !important; }
+      .testimonials-grid { grid-template-columns: 1fr !important; }
+      .portfolio-grid { grid-template-columns: 1fr !important; }
+      .about-grid { grid-template-columns: 1fr !important; }
+      .timeline-track { flex-direction: column !important; gap: 16px !important; }
+      .timeline-line { display: none !important; }
+      .desktop-nav { display: none !important; }
+      .mobile-nav-btn { display: flex !important; }
+    }
+    @media (min-width: 769px) {
+      .mobile-nav-btn { display: none !important; }
+      .mobile-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "light",
+  "heroStyle": "arch",
+  "animationsEnabled": true
+}/*EDITMODE-END*/;
+
+// ─── THEMES ─────────────────────────────────────────────────────────────
+const THEMES = {
+  dark: {
+    name: "Midnight Blueprint",
+    bg: "#080f1a", bgCard: "#0f1f33", bgSection: "#0d1b2e",
+    bgLight: "#eef4fb", textLight: "#0a1628", textLightMuted: "rgba(10,22,40,0.62)",
+    accent: "#21c3d8", accentHover: "#30d5ea",
+    accentDim: "rgba(33,195,216,0.10)", accentGlow: "rgba(33,195,216,0.30)", accentBorder: "rgba(33,195,216,0.22)",
+    text: "#ffffff", textMuted: "rgba(255,255,255,0.62)", textSubtle: "rgba(255,255,255,0.32)",
+    border: "rgba(255,255,255,0.07)", navBg: "rgba(8,15,26,0.82)", navBgScrolled: "rgba(8,15,26,0.97)",
+    cardBg: "rgba(255,255,255,0.028)", isDark: true,
+  },
+  light: {
+    name: "Pearl & Ink",
+    bg: "#f7fafd", bgCard: "#ffffff", bgSection: "#eef4fb",
+    bgLight: "#f0f5fb", textLight: "#0a1628", textLightMuted: "rgba(10,22,40,0.62)",
+    accent: "#0ba8c0", accentHover: "#0ec0db",
+    accentDim: "rgba(11,168,192,0.10)", accentGlow: "rgba(11,168,192,0.28)", accentBorder: "rgba(11,168,192,0.22)",
+    text: "#0a1628", textMuted: "rgba(10,22,40,0.64)", textSubtle: "rgba(10,22,40,0.38)",
+    border: "rgba(10,22,40,0.09)", navBg: "rgba(8,15,26,0.92)", navBgScrolled: "rgba(8,15,26,0.99)",
+    cardBg: "#ffffff", isDark: false,
+  },
+  contrast: {
+    name: "Bold Horizon",
+    bg: "#050505", bgCard: "#111111", bgSection: "#0a0a0a",
+    bgLight: "#ffffff", textLight: "#050505", textLightMuted: "rgba(5,5,5,0.62)",
+    accent: "#00d4f0", accentHover: "#22e0f8",
+    accentDim: "rgba(0,212,240,0.10)", accentGlow: "rgba(0,212,240,0.35)", accentBorder: "rgba(0,212,240,0.25)",
+    text: "#ffffff", textMuted: "rgba(255,255,255,0.58)", textSubtle: "rgba(255,255,255,0.28)",
+    border: "rgba(255,255,255,0.06)", navBg: "rgba(5,5,5,0.85)", navBgScrolled: "rgba(5,5,5,0.99)",
+    cardBg: "rgba(255,255,255,0.03)", isDark: true,
+  }
+};
+
+// ─── HOOKS ───────────────────────────────────────────────────────────────
+function useParallax() {
+  const [y, setY] = React.useState(0);
+  React.useEffect(() => {
+    const fn = () => setY(window.scrollY * 0.32);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  return y;
+}
+
+function useScrollReveal() {
+  React.useEffect(() => {
+    const run = () => {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      els.forEach(el => obs.observe(el));
+      return () => obs.disconnect();
+    };
+    return run();
+  });
+}
+
+function useScrolled(threshold = 40) {
+  const [s, setS] = React.useState(false);
+  React.useEffect(() => {
+    const fn = () => setS(window.scrollY > threshold);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, [threshold]);
+  return s;
+}
+
+function useCounter(target, duration = 1800) {
+  const [count, setCount] = React.useState(0);
+  const [started, setStarted] = React.useState(false);
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) setStarted(true); }, { threshold: 0.5 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [started]);
+  React.useEffect(() => {
+    if (!started) return;
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      setCount(Math.floor((1 - Math.pow(1 - p, 3)) * target));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [started, target, duration]);
+  return { count, ref };
+}
+
+// ─── SHARED ──────────────────────────────────────────────────────────────
+function SectionLabel({ children, T, center }) {
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center',
+      fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '10.5px', fontWeight: 700,
+      letterSpacing: '0.22em', textTransform: 'uppercase',
+      color: T.accent, background: T.accentDim, border: `1px solid ${T.accentBorder}`,
+      padding: '5px 16px', borderRadius: '100px', marginBottom: '20px'
+    }}>{children}</span>
+  );
+}
+
+function BtnPrimary({ children, onClick, T, style = {}, type = 'button', disabled }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <button type={type} onClick={onClick} disabled={disabled}
+      onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+        fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '0.925rem', fontWeight: 700,
+        letterSpacing: '0.025em', padding: '14px 30px', borderRadius: '8px',
+        border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap',
+        background: h && !disabled ? T.accentHover : T.accent, color: '#080f1a',
+        boxShadow: h && !disabled ? `0 0 32px ${T.accentGlow}, 0 4px 18px rgba(0,0,0,.25)` : `0 2px 8px rgba(0,0,0,.15)`,
+        transform: h && !disabled ? 'translateY(-2px)' : 'none',
+        opacity: disabled ? 0.7 : 1,
+        transition: 'all .25s cubic-bezier(.4,0,.2,1)', ...style
+      }}>{children}</button>
+  );
+}
+
+function BtnGhost({ children, onClick, T, style = {} }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <button onClick={onClick} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+      fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '0.925rem', fontWeight: 700,
+      letterSpacing: '0.025em', padding: '14px 30px', borderRadius: '8px', cursor: 'pointer',
+      background: h ? T.accentDim : 'transparent',
+      color: h ? T.accent : 'rgba(255,255,255,0.85)',
+      border: `1px solid ${h ? T.accentBorder : 'rgba(255,255,255,0.25)'}`,
+      transition: 'all .25s cubic-bezier(.4,0,.2,1)', ...style
+    }}>{children}</button>
+  );
+}
+
+function ServiceCard({ icon, title, desc, featured, T }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <div onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      background: featured ? `linear-gradient(145deg, ${T.bgCard}, ${T.accentDim})` : T.cardBg,
+      border: `1px solid ${(featured || h) ? T.accentBorder : T.border}`,
+      borderRadius: '16px', padding: '34px 28px 30px',
+      boxShadow: h ? `0 16px 48px rgba(0,0,0,0.18), 0 0 0 1px ${T.accentBorder}` : '0 2px 16px rgba(0,0,0,0.07)',
+      transform: h ? 'translateY(-6px)' : 'none',
+      transition: 'all .28s cubic-bezier(.4,0,.2,1)', position: 'relative', overflow: 'hidden', height: '100%',
+    }}>
+      {featured && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: `linear-gradient(to right, transparent, ${T.accent}, transparent)` }} />}
+      <div style={{ width: '50px', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: T.accentDim, border: `1px solid ${T.accentBorder}`, borderRadius: '10px', color: T.accent, marginBottom: '20px' }}>{icon}</div>
+      <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.05rem', fontWeight: 700, marginBottom: '10px', letterSpacing: '-0.01em', color: T.text }}>{title}</h3>
+      <p style={{ fontSize: '0.875rem', color: T.textMuted, lineHeight: 1.7 }}>{desc}</p>
+    </div>
+  );
+}
+
+// ─── NAV ─────────────────────────────────────────────────────────────────
+function Nav({ onNav, T }) {
+  const scrolled = useScrolled();
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const links = [
+    { id: 'services', label: 'Services' },
+    { id: 'how', label: 'How It Works' },
+    { id: 'about', label: 'About' },
+    { id: 'stats', label: 'The Data' },
+    { id: 'faq', label: 'FAQ' },
+  ];
+  const go = (id) => { setMobileOpen(false); onNav(id); };
+
+  return (
+    <>
+      <nav style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, height: '72px',
+        background: scrolled || mobileOpen ? T.navBgScrolled : T.navBg,
+        backdropFilter: 'blur(24px) saturate(1.4)', WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
+        borderBottom: `1px solid ${scrolled ? 'rgba(255,255,255,0.09)' : 'transparent'}`,
+        transition: 'all .3s cubic-bezier(.4,0,.2,1)',
+      }}>
+        <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <a href="#" onClick={e => { e.preventDefault(); go('hero'); }}>
+            <img src="assets/logo.jpg" alt="Digital Downtown Main" style={{ height: '44px', width: 'auto', objectFit: 'contain', borderRadius: '50%' }} />
+          </a>
+          {/* Desktop nav */}
+          <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+            {links.map(l => <NavLink key={l.id} label={l.label} onClick={() => go(l.id)} />)}
+            <button onClick={() => go('contact')} style={{
+              marginLeft: '10px', fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '0.875rem', fontWeight: 700,
+              color: '#080f1a', background: T.accent, border: 'none',
+              padding: '9px 20px', borderRadius: '8px', cursor: 'pointer',
+              boxShadow: `0 0 20px ${T.accentGlow}`, transition: 'all .22s',
+            }}>Book a Consultation</button>
+          </div>
+          {/* Mobile hamburger */}
+          <button className="mobile-nav-btn" onClick={() => setMobileOpen(o => !o)} style={{
+            background: 'transparent', border: 'none', cursor: 'pointer',
+            display: 'flex', flexDirection: 'column', gap: '5px', padding: '8px',
+          }}>
+            {[0, 1, 2].map(i => (
+              <span key={i} style={{
+                display: 'block', width: '24px', height: '2px', background: '#fff', borderRadius: '2px',
+                transition: 'all .25s',
+                transform: mobileOpen
+                  ? (i === 0 ? 'rotate(45deg) translate(5px,5px)' : i === 2 ? 'rotate(-45deg) translate(5px,-5px)' : 'scaleX(0)')
+                  : 'none',
+                opacity: mobileOpen && i === 1 ? 0 : 1,
+              }} />
+            ))}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile dropdown menu */}
+      {mobileOpen && (
+        <div className="mobile-menu" style={{
+          position: 'fixed', top: '72px', left: 0, right: 0, zIndex: 999,
+          background: T.navBgScrolled, backdropFilter: 'blur(24px)',
+          borderBottom: '1px solid rgba(255,255,255,0.09)',
+          padding: '16px 28px 24px',
+          animation: 'mobileMenuIn .25s cubic-bezier(.4,0,.2,1)',
+        }}>
+          {links.map(l => (
+            <a key={l.id} href="#" onClick={e => { e.preventDefault(); go(l.id); }}
+              style={{ display: 'block', padding: '13px 0', fontSize: '1rem', fontWeight: 600, color: 'rgba(255,255,255,0.8)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+              {l.label}
+            </a>
+          ))}
+          <button onClick={() => go('contact')} style={{
+            marginTop: '16px', width: '100%', fontFamily: "'DM Sans',Arial,sans-serif",
+            fontSize: '0.95rem', fontWeight: 700, color: '#080f1a', background: T.accent,
+            border: 'none', padding: '13px 20px', borderRadius: '8px', cursor: 'pointer',
+          }}>Book a Free Consultation</button>
+        </div>
+      )}
+    </>
+  );
+}
+
+function NavLink({ label, onClick }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <a href="#" onClick={e => { e.preventDefault(); onClick(); }}
+      onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
+      style={{
+        display: 'block', fontSize: '0.875rem', fontWeight: 500,
+        color: h ? '#fff' : 'rgba(255,255,255,0.65)',
+        padding: '8px 13px', borderRadius: '8px',
+        background: h ? 'rgba(255,255,255,0.07)' : 'transparent',
+        transition: 'all .2s',
+      }}>{label}</a>
+  );
+}
+
+// ─── HERO ────────────────────────────────────────────────────────────────
+function Hero({ onNav, T, heroStyle }) {
+  const parallaxY = useParallax();
+  return (
+    <section id="hero" data-screen-label="Hero" style={{
+      position: 'relative', minHeight: '100vh',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      textAlign: 'center', padding: 'calc(72px + 80px) 28px 200px',
+      overflow: 'hidden', background: T.bg,
+    }}>
+      {heroStyle !== 'gradient' && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', inset: '-5%', animation: 'kenBurns 20s ease-in-out alternate infinite' }}>
+            <img src="assets/hero.jpg" alt="St. Louis Gateway Arch" style={{
+              width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 28%',
+              filter: 'brightness(0.25) saturate(0.75)',
+              transform: `translateY(${parallaxY}px)`, willChange: 'transform',
+            }} />
+          </div>
+          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${T.bg}44 0%, transparent 30%, transparent 55%, ${T.bg}cc 78%, ${T.bg} 100%)` }} />
+          <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse 90% 100% at 50% 50%, transparent 45%, ${T.bg}88 100%)` }} />
+          {[0, 1, 2].map(i => (
+            <div key={i} style={{
+              position: 'absolute', top: '-20%', left: `${22 + i * 22}%`,
+              width: '1px', height: '140%',
+              background: `linear-gradient(to bottom, transparent, ${T.accent}1a, transparent)`,
+              transform: 'rotate(-18deg)',
+              animation: `rayFloat ${3.5 + i * 0.7}s ease-in-out infinite`,
+              animationDelay: `${i * 1.1}s`,
+            }} />
+          ))}
+        </div>
+      )}
+      {heroStyle === 'gradient' && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: `radial-gradient(ellipse 80% 80% at 50% 0%, ${T.accentDim} 0%, transparent 60%), ${T.bg}` }} />
+      )}
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: '820px', margin: '0 auto' }}>
+        <div className="reveal" style={{
+          display: 'inline-block', fontSize: '10.5px', fontWeight: 700,
+          letterSpacing: '0.22em', textTransform: 'uppercase',
+          color: T.accent, background: T.accentDim, border: `1px solid ${T.accentBorder}`,
+          padding: '6px 20px', borderRadius: '100px', marginBottom: '36px'
+        }}>St. Louis · SEO/GEO Optimized · Live in 48 Hours</div>
+        <h1 className="reveal reveal-delay-1" style={{
+          fontFamily: "'Plus Jakarta Sans',Arial,sans-serif",
+          fontSize: 'clamp(2.8rem,7vw,5.2rem)', fontWeight: 900,
+          lineHeight: 1.03, letterSpacing: '-0.038em', marginBottom: '28px', color: '#ffffff',
+          textShadow: '0 2px 60px rgba(0,0,0,0.5)',
+        }}>
+          Your customers are<br />
+          <span style={{
+            background: `linear-gradient(92deg, #ffffff 0%, ${T.accent} 60%, #ffffff 100%)`,
+            backgroundSize: '200% auto',
+            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+            animation: 'shimmer 4s linear infinite',
+          }}>searching right now.</span>
+        </h1>
+        <p className="reveal reveal-delay-2" style={{
+          fontSize: 'clamp(1.05rem,2.2vw,1.22rem)', color: 'rgba(255,255,255,0.76)',
+          lineHeight: 1.65, margin: '0 auto 48px', maxWidth: '520px',
+        }}>
+          We build St. Louis businesses into the definitive local answer — on Google, on AI, and everywhere your customers search.
+        </p>
+        <div className="reveal reveal-delay-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
+          <BtnPrimary T={T} onClick={() => onNav('contact')} style={{ padding: '16px 36px', fontSize: '1rem' }}>
+            Book a Free Consultation →
+          </BtnPrimary>
+          <BtnGhost T={T} onClick={() => onNav('services')} style={{ padding: '16px 32px', fontSize: '1rem' }}>
+            See What We Do
+          </BtnGhost>
+        </div>
+      </div>
+      <div style={{ position: 'absolute', bottom: '80px', left: '50%', transform: 'translateX(-50%)', zIndex: 6 }}>
+        <span style={{ display: 'block', width: '1px', height: '52px', background: `linear-gradient(to bottom, ${T.accent}, transparent)`, margin: '0 auto', transformOrigin: 'top center', animation: 'scrollPulse 2.4s ease-in-out infinite' }} />
+      </div>
+      <div style={{ position: 'absolute', bottom: '-1px', left: 0, width: '100%', overflow: 'hidden', lineHeight: 0, zIndex: 5 }}>
+        <svg viewBox="0 0 1200 80" preserveAspectRatio="none" style={{ display: 'block', width: 'calc(100% + 2px)', height: '64px' }}>
+          <path d="M0,80 L0,40 Q300,0 600,30 Q900,60 1200,20 L1200,80 Z" fill={T.bgSection} />
+        </svg>
+      </div>
+    </section>
+  );
+}
+
+// ─── LOGO STRIP ──────────────────────────────────────────────────────────
+function LogoStrip({ T }) {
+  const items = [
+    { name: 'Google Business' }, { name: 'Netlify Edge' }, { name: 'Schema.org' },
+    { name: 'ChatGPT Ready' }, { name: 'Perplexity' }, { name: 'Gemini Optimized' },
+  ];
+  return (
+    <section style={{ background: T.bgSection, padding: '32px 28px', borderBottom: `1px solid ${T.border}` }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
+        <p style={{ textAlign: 'center', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.textSubtle, marginBottom: '18px' }}>
+          Optimized for the platforms your customers use
+        </p>
+        <div className="logo-strip" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px 16px', flexWrap: 'wrap' }}>
+          {items.map((item, i) => (
+            <div key={i} style={{
+              display: 'flex', alignItems: 'center', gap: '8px',
+              padding: '7px 16px', borderRadius: '100px',
+              background: T.accentDim, border: `1px solid ${T.accentBorder}`,
+              color: T.textMuted, fontSize: '0.8rem', fontWeight: 600,
+            }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: T.accent, flexShrink: 0 }} />
+              {item.name}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── SERVICES ────────────────────────────────────────────────────────────
+const serviceItems = [
+  { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>, title: 'Tailored Digital Architecture', desc: 'Hand-coded with Schema.org markup and GEO-centric content so AI crawlers and Google treat your St. Louis business as the definitive local authority.' },
+  { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>, title: 'The Conversion Engine', desc: 'Automated scheduling, smart lead routing, and frictionless contact flows — converting St. Louis visitors into booked appointments without lifting a finger.', featured: true },
+  { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>, title: 'Enterprise-Grade Hosting', desc: "Your site runs on Netlify's global edge network — sub-200ms response times and 99.9% uptime, guaranteed. No shared servers. No downtime surprises." },
+  { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, title: 'Trust Protocols', desc: 'Full SPF, DKIM, and DMARC email authentication keeps your domain reputation pristine — ensuring your outreach lands in inboxes, every time.' },
+];
+
+function Services({ T }) {
+  return (
+    <section id="services" data-screen-label="Services" style={{ background: T.bgSection, padding: '112px 0', position: 'relative' }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div className="reveal"><SectionLabel T={T}>What We Do</SectionLabel></div>
+        <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.85rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', marginBottom: '18px', color: T.text }}>
+          Why do St. Louis businesses<br />choose Digital Downtown Main?
+        </h2>
+        <p className="reveal reveal-delay-2" style={{ fontSize: '1.05rem', color: T.textMuted, maxWidth: '600px', lineHeight: 1.72, marginBottom: '56px' }}>
+          Hand-crafted websites engineered for SEO and GEO organic lead generation. Built for your business, optimized for your customers — and maintained every thirty days.
+        </p>
+        <div className="reveal services-band" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', borderRadius: '20px', overflow: 'hidden', border: `1px solid ${T.border}`, marginBottom: '48px', boxShadow: '0 4px 32px rgba(0,0,0,0.1)' }}>
+          <div style={{ minHeight: '240px', overflow: 'hidden' }}>
+            <img src="assets/food-truck.jpg" alt="St. Louis local business"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', transition: 'transform .6s ease', display: 'block' }}
+              onMouseEnter={e => e.target.style.transform = 'scale(1.04)'}
+              onMouseLeave={e => e.target.style.transform = 'scale(1)'} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '14px', padding: '40px 44px', background: T.isDark ? 'rgba(255,255,255,0.028)' : '#ffffff' }}>
+            <p style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.accent }}>Built for businesses like yours</p>
+            <p style={{ fontSize: '1.1rem', fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontWeight: 700, color: T.text, lineHeight: 1.3, letterSpacing: '-0.01em' }}>
+              Whether you run a food truck, a trades crew, or a solo practice — if your livelihood depends on local customers finding you, this is for you.
+            </p>
+            <p style={{ fontSize: '0.9rem', color: T.textMuted, lineHeight: 1.7 }}>We believe in earning your business every thirty days — no contracts, no lock-ins, no surprises.</p>
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '20px' }}>
+          {serviceItems.map((s, i) => (
+            <div key={i} className={`reveal reveal-delay-${i + 1}`}><ServiceCard {...s} T={T} /></div>
+          ))}
+        </div>
+      </div>
+      <div style={{ position: 'absolute', bottom: '-1px', left: 0, width: '100%', overflow: 'hidden', lineHeight: 0, zIndex: 2 }}>
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" style={{ display: 'block', width: 'calc(100% + 2px)', height: '50px' }}>
+          <path d="M0,60 L0,30 Q600,60 1200,10 L1200,60 Z" fill={T.bgLight} />
+        </svg>
+      </div>
+    </section>
+  );
+}
+
+// ─── HOW IT WORKS ────────────────────────────────────────────────────────
+const steps = [
+  { num: '01', title: 'Free Consultation', desc: 'A focused 15-minute call. We learn your business, your market, and your goals. Zero pitch, zero pressure.', icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
+  { num: '02', title: 'We Build', desc: 'Hand-coded, GEO-optimized, and conversion-ready. Your site goes from blueprint to live in 48 hours flat.', icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> },
+  { num: '03', title: 'You Grow', desc: 'Your site goes live and starts pulling in leads. We handle updates, monitoring, and optimization — every month, no exceptions.', icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> },
+];
+
+function HowItWorks({ onNav, T }) {
+  return (
+    <section id="how" data-screen-label="How It Works" style={{ background: T.bgLight, padding: '112px 0' }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          <div className="reveal"><SectionLabel T={T}>The Process</SectionLabel></div>
+          <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.85rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', color: T.textLight }}>
+            From conversation to customers<br />in three steps.
+          </h2>
+        </div>
+        <div className="how-steps reveal" style={{ display: 'flex', alignItems: 'flex-start', position: 'relative' }}>
+          {steps.map((s, i) => (
+            <React.Fragment key={i}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 24px' }}>
+                <div style={{ width: '80px', height: '80px', borderRadius: '50%', marginBottom: '24px', background: `linear-gradient(135deg, ${T.accent}, ${T.accentHover})`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#080f1a', boxShadow: `0 8px 32px ${T.accentGlow}`, position: 'relative', zIndex: 1 }}>
+                  {s.icon}
+                </div>
+                <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.accent, marginBottom: '8px' }}>{s.num}</div>
+                <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.2rem', fontWeight: 800, color: T.textLight, marginBottom: '12px', letterSpacing: '-0.01em' }}>{s.title}</h3>
+                <p style={{ fontSize: '0.9rem', color: T.textLightMuted, lineHeight: 1.7, maxWidth: '240px' }}>{s.desc}</p>
+              </div>
+              {i < steps.length - 1 && (
+                <div className="how-connector" style={{ flexShrink: 0, width: '80px', marginTop: '40px', display: 'flex', alignItems: 'center' }}>
+                  <div style={{ flex: 1, height: '2px', background: `linear-gradient(to right, ${T.accent}, ${T.accentBorder})`, borderRadius: '2px' }} />
+                  <svg width="10" height="10" viewBox="0 0 10 10" style={{ flexShrink: 0 }}>
+                    <polygon points="0,2 8,5 0,8" fill={T.accent} />
+                  </svg>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+        {/* Results Timeline */}
+        <div className="reveal" style={{ marginTop: '72px', background: T.isDark ? T.bgCard : '#ffffff', border: `1px solid ${T.border}`, borderRadius: '20px', padding: '44px 40px' }}>
+          <p style={{ textAlign: 'center', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.accent, marginBottom: '36px' }}>What happens after you reach out</p>
+          <div className="timeline-track" style={{ display: 'flex', alignItems: 'flex-start', gap: '0', position: 'relative' }}>
+            {[
+              { time: 'Day 1', title: 'Kickoff call', desc: 'We learn your business and map the blueprint.' },
+              { time: 'Day 2', title: 'Site built', desc: 'Hand-coded and staged for your review.' },
+              { time: 'Day 3', title: 'Live on the web', desc: "Deployed to Netlify's global edge network." },
+              { time: 'Week 2', title: 'Indexed', desc: 'Google and AI engines pick up your content.' },
+              { time: 'Month 2', title: 'Leads arrive', desc: 'Organic local inquiries start coming in.' },
+            ].map((m, i, arr) => (
+              <React.Fragment key={i}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '8px', padding: '0 8px' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: i === arr.length - 1 ? T.accent : T.accentDim, border: `2px solid ${T.accentBorder}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginBottom: '8px' }}>
+                    {i === arr.length - 1
+                      ? <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080f1a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      : <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: T.accent, display: 'block' }} />
+                    }
+                  </div>
+                  <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: T.accent }}>{m.time}</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: T.textLight || T.text }}>{m.title}</span>
+                  <span style={{ fontSize: '0.78rem', color: T.textLightMuted || T.textMuted, lineHeight: 1.5 }}>{m.desc}</span>
+                </div>
+                {i < arr.length - 1 && (
+                  <div className="timeline-line" style={{ flexShrink: 0, width: '32px', marginTop: '18px', height: '2px', background: `linear-gradient(to right, ${T.accent}66, ${T.accentBorder})` }} />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
+        <div className="reveal" style={{ textAlign: 'center', marginTop: '52px' }}>
+          <BtnPrimary T={T} onClick={() => onNav('contact')} style={{ padding: '16px 40px', fontSize: '1rem' }}>
+            Start with a Free Consultation →
+          </BtnPrimary>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── ABOUT ───────────────────────────────────────────────────────────────
+const teamMembers = [
+  {
+    name: 'Paul Pennington',
+    title: 'Co-Founder — Web Development & Marketing',
+    initials: 'PP',
+    bio: "Paul is the builder behind every Digital Downtown Main site. He hand-codes each project from scratch — no templates, no shortcuts — and engineers the SEO and GEO architecture that puts St. Louis businesses at the top of search results and AI recommendations.",
+    phone: '314-753-2893',
+    email: 'bret@digitaldowntownmain.com',
+  },
+  {
+    name: 'Brett Sever',
+    title: 'Co-Founder — Client Relations',
+    initials: 'BS',
+    bio: "Brett is the first voice you'll hear when you reach out. He takes the time to understand your business, your market, and your goals — then makes sure everything we deliver actually moves the needle for you.",
+    phone: '314-753-2893',
+    email: 'bret@digitaldowntownmain.com',
+  },
+];
+
+function TeamCard({ name, title, initials, bio, phone, email, T }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <div onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      background: T.cardBg, border: `1px solid ${h ? T.accentBorder : T.border}`,
+      borderRadius: '20px', padding: '40px 32px 32px',
+      boxShadow: h ? `0 16px 48px rgba(0,0,0,0.12), 0 0 0 1px ${T.accentBorder}` : '0 2px 16px rgba(0,0,0,0.06)',
+      transform: h ? 'translateY(-5px)' : 'none',
+      transition: 'all .28s cubic-bezier(.4,0,.2,1)',
+      display: 'flex', flexDirection: 'column', gap: '20px',
+    }}>
+      {/* Avatar + name */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+        <div style={{
+          width: '72px', height: '72px', borderRadius: '50%', flexShrink: 0,
+          background: `linear-gradient(135deg, ${T.accent}, ${T.accentHover})`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: `0 4px 20px ${T.accentGlow}`,
+          /* Replace with: <img src="headshot.jpg" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}} /> */
+        }}>
+          <span style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontWeight: 900, fontSize: '1.3rem', color: '#080f1a', letterSpacing: '-0.02em' }}>{initials}</span>
+        </div>
+        <div>
+          <div style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontWeight: 800, fontSize: '1.1rem', color: T.text, letterSpacing: '-0.01em' }}>{name}</div>
+          <div style={{ fontSize: '0.8rem', color: T.accent, fontWeight: 600, marginTop: '3px' }}>{title}</div>
+        </div>
+      </div>
+      {/* Bio */}
+      <p style={{ fontSize: '0.925rem', color: T.textMuted, lineHeight: 1.75, flexGrow: 1 }}>{bio}</p>
+      {/* Contact */}
+      <div style={{ display: 'flex', gap: '8px', paddingTop: '4px', borderTop: `1px solid ${T.border}` }}>
+        <a href={`tel:${phone}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 13px', borderRadius: '8px', background: T.accentDim, border: `1px solid ${T.accentBorder}`, color: T.accent, fontSize: '0.78rem', fontWeight: 600 }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call
+        </a>
+        <a href={`mailto:${email}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 13px', borderRadius: '8px', background: T.accentDim, border: `1px solid ${T.accentBorder}`, color: T.accent, fontSize: '0.78rem', fontWeight: 600 }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function About({ onNav, T }) {
+  return (
+    <section id="about" data-screen-label="About" style={{ background: T.bgSection, padding: '112px 0' }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div className="reveal"><SectionLabel T={T}>Who We Are</SectionLabel></div>
+          <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.6rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', color: T.text, marginBottom: '16px' }}>
+            Two St. Louis guys who care<br />about your business as much as you do.
+          </h2>
+          <p className="reveal reveal-delay-2" style={{ fontSize: '1rem', color: T.textMuted, maxWidth: '520px', margin: '0 auto', lineHeight: 1.72 }}>
+            No account managers. No offshore teams. When you work with Digital Downtown Main, you work directly with the people building and supporting your site.
+          </p>
+        </div>
+        <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          {teamMembers.map((m, i) => (
+            <div key={i} className={`reveal reveal-delay-${i + 1}`}>
+              <TeamCard {...m} T={T} />
+            </div>
+          ))}
+        </div>
+        <div className="reveal" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '16px', marginTop: '40px' }}>
+          {[
+            { val: '48h', label: 'Avg. launch time' },
+            { val: '99.9%', label: 'Uptime guarantee' },
+            { val: '100%', label: 'Local & personal' },
+          ].map((s, i) => (
+            <div key={i} style={{ padding: '22px 16px', background: T.isDark ? T.cardBg : '#ffffff', border: `1px solid ${T.border}`, borderRadius: '14px', textAlign: 'center' }}>
+              <div style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.8rem', fontWeight: 900, color: T.accent, letterSpacing: '-0.03em' }}>{s.val}</div>
+              <div style={{ fontSize: '0.75rem', color: T.textMuted, marginTop: '4px', lineHeight: 1.4 }}>{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── PORTFOLIO ───────────────────────────────────────────────────────────
+const portfolioItems = [
+  {
+    name: 'Mobile Food Vendor', type: 'Food Truck / Mobile Vendor', location: 'St. Louis, MO',
+    tags: ['Local SEO', 'Booking Flow', 'Schema Markup'],
+    color: '#c2410c', desc: 'A conversion-ready storefront for mobile food businesses — built to pull in local customers searching for food trucks near them.',
+    url: 'https://mobilefoodvendor.netlify.app',
+  },
+  {
+    name: 'Auto Detailing', type: 'Automotive Services', location: 'St. Louis, MO',
+    tags: ['GEO Optimized', 'Online Scheduling', 'Mobile-First'],
+    color: '#1e3a5f', desc: 'Mobile-first site with online scheduling and hyper-local content strategy — built for detailers who want their phone ringing.',
+    url: 'https://autodetailingtemplate.netlify.app',
+  },
+  {
+    name: 'Home Services', type: 'Trades & Home Services', location: 'St. Louis, MO',
+    tags: ['Lead Generation', 'Local SEO', 'Trust Protocols'],
+    color: '#166534', desc: 'A high-trust, lead-generating storefront for home service businesses — plumbers, electricians, HVAC, and more.',
+    url: 'https://homeservicetemplate.netlify.app',
+  },
+];
+
+function Portfolio({ onNav, T }) {
+  return (
+    <section id="portfolio" data-screen-label="Portfolio" style={{ background: T.bgLight, padding: '112px 0' }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div className="reveal"><SectionLabel T={T}>Some Examples</SectionLabel></div>
+          <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.85rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', color: T.textLight, marginBottom: '14px' }}>
+            Some Examples of What We Build.
+          </h2>
+          <p className="reveal reveal-delay-2" style={{ fontSize: '1rem', color: T.textLightMuted, maxWidth: '480px', margin: '0 auto' }}>Every site is hand-coded from scratch — no templates, no shortcuts.</p>
+        </div>
+        <div className="portfolio-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '22px' }}>
+          {portfolioItems.map((p, i) => <PortfolioCard key={i} {...p} T={T} delay={i + 1} />)}
+        </div>
+        <div className="reveal" style={{ textAlign: 'center', marginTop: '48px' }}>
+          <BtnPrimary T={T} onClick={() => onNav('contact')} style={{ padding: '14px 32px' }}>
+            Get a Site Like These →
+          </BtnPrimary>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PortfolioCard({ name, type, location, tags, color, desc, url, T, delay }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <div className={`reveal reveal-delay-${delay}`} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      background: '#ffffff', border: `1px solid ${h ? T.accentBorder : 'rgba(0,0,0,0.08)'}`,
+      borderRadius: '16px', overflow: 'hidden',
+      boxShadow: h ? `0 16px 48px rgba(0,0,0,0.14), 0 0 0 1px ${T.accentBorder}` : '0 2px 16px rgba(0,0,0,0.07)',
+      transform: h ? 'translateY(-6px)' : 'none',
+      transition: 'all .28s cubic-bezier(.4,0,.2,1)',
+      display: 'flex', flexDirection: 'column',
+    }}>
+      {/* Live screenshot via thum.io */}
+      <div style={{ height: '200px', background: color, position: 'relative', overflow: 'hidden' }}>
+        <img
+          src={`https://image.thum.io/get/width/1200/crop/675/${url}`}
+          alt={`${name} website preview`}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', transition: 'transform .5s ease', display: 'block' }}
+          onMouseEnter={e => e.target.style.transform = 'scale(1.04)'}
+          onMouseLeave={e => e.target.style.transform = 'scale(1)'}
+          onError={e => { e.target.style.display = 'none'; }}
+        />
+        <div style={{ position: 'absolute', top: '12px', right: '12px', background: T.accent, color: '#080f1a', fontSize: '9px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '100px' }}>Live</div>
+      </div>
+      <div style={{ padding: '24px 22px 20px', display: 'flex', flexDirection: 'column', flexGrow: 1, gap: '10px' }}>
+        <div style={{ fontSize: '10px', color: T.textLightMuted, fontWeight: 600, letterSpacing: '0.08em' }}>{type} · {location}</div>
+        <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.05rem', fontWeight: 800, color: T.textLight, letterSpacing: '-0.01em' }}>{name}</h3>
+        <p style={{ fontSize: '0.83rem', color: T.textLightMuted, lineHeight: 1.65, flexGrow: 1 }}>{desc}</p>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '4px' }}>
+          {tags.map((t, i) => (
+            <span key={i} style={{ fontSize: '0.72rem', fontWeight: 600, color: T.accent, background: T.accentDim, border: `1px solid ${T.accentBorder}`, padding: '3px 10px', borderRadius: '100px' }}>{t}</span>
+          ))}
+        </div>
+        <a href={url} target="_blank" rel="noopener noreferrer" style={{
+          display: 'inline-flex', alignItems: 'center', gap: '6px',
+          fontSize: '0.82rem', fontWeight: 700, color: T.accent,
+          padding: '8px 0', borderTop: `1px solid rgba(0,0,0,0.07)`, marginTop: '4px',
+          transition: 'gap .2s',
+        }}
+          onMouseEnter={e => e.currentTarget.style.gap = '10px'}
+          onMouseLeave={e => e.currentTarget.style.gap = '6px'}
+        >
+          View live site
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  );
+}
+// ─── STATS ───────────────────────────────────────────────────────────────
+const statsData = [
+  { number: 46, suffix: '%', label: 'Local Intent', desc: 'Almost half of all Google searches have local intent — your customers are already looking for you in St. Louis.' },
+  { number: 97, suffix: '%', label: 'Search First', desc: '97% of consumers search online to find a local business before making any buying decision.', featured: true },
+  { number: 3, suffix: 'x', label: 'Conversion Lift', desc: 'Hyper-local sites convert at 3x the rate of generic websites. Location context is a proven conversion multiplier.' },
+];
+
+function StatCard({ number, suffix, label, desc, featured, T }) {
+  const { count, ref } = useCounter(number);
+  const [h, setH] = React.useState(false);
+  return (
+    <div ref={ref} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      background: featured ? `linear-gradient(145deg, #fff, ${T.accentDim})` : '#ffffff',
+      border: `1px solid ${(featured || h) ? T.accentBorder : 'rgba(0,0,0,0.08)'}`,
+      borderRadius: '20px', padding: '52px 36px 42px', textAlign: 'center',
+      position: 'relative', overflow: 'hidden',
+      boxShadow: h ? `0 12px 40px rgba(0,0,0,0.13), 0 0 0 1px ${T.accentBorder}` : '0 2px 20px rgba(0,0,0,0.07)',
+      transform: h ? 'translateY(-8px)' : 'none', transition: 'all .28s cubic-bezier(.4,0,.2,1)',
+    }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: featured ? `linear-gradient(to right, transparent, ${T.accent}, transparent)` : 'linear-gradient(to right, transparent, rgba(0,0,0,0.06), transparent)' }} />
+      <div style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(3.8rem,6.5vw,5.8rem)', fontWeight: 900, letterSpacing: '-0.055em', lineHeight: 1, color: T.textLight, marginBottom: '8px' }}>
+        {count}<span style={{ color: T.accent, fontSize: '0.6em' }}>{suffix}</span>
+      </div>
+      <div style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.accent, marginBottom: '16px' }}>{label}</div>
+      <p style={{ fontSize: '0.875rem', color: T.textLightMuted, lineHeight: 1.65 }}>{desc}</p>
+    </div>
+  );
+}
+
+function Stats({ T }) {
+  return (
+    <section id="stats" data-screen-label="Stats" style={{ padding: '112px 0', background: T.bgLight, color: T.textLight }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div className="reveal"><SectionLabel T={T}>The Data</SectionLabel></div>
+        <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.85rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', marginBottom: '18px', color: T.textLight }}>
+          Why local search is the<br />highest-leverage move you can make.
+        </h2>
+        <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '22px', marginTop: '52px' }}>
+          {statsData.map((s, i) => <div key={i} className={`reveal reveal-delay-${i + 1}`}><StatCard {...s} T={T} /></div>)}
+        </div>
+        <div className="reveal ai-band" style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', borderRadius: '20px', overflow: 'hidden', border: `1px solid rgba(0,0,0,0.09)`, marginTop: '52px', boxShadow: '0 4px 32px rgba(0,0,0,0.08)' }}>
+          <div style={{ position: 'relative', minHeight: '240px', overflow: 'hidden' }}>
+            <img src="assets/chat.jpg" alt="AI search" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', filter: 'brightness(0.92) saturate(0.88)', transition: 'transform .6s' }}
+              onMouseEnter={e => e.target.style.transform = 'scale(1.04)'}
+              onMouseLeave={e => e.target.style.transform = 'scale(1)'} />
+            <div style={{ position: 'absolute', top: '18px', left: '18px', fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#fff', background: T.accent, padding: '5px 14px', borderRadius: '100px' }}>AI Search</div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '16px', padding: '48px 52px', background: '#ffffff' }}>
+            <p style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: T.accent }}>The new search frontier</p>
+            <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.2rem,2.2vw,1.55rem)', fontWeight: 800, lineHeight: 1.18, letterSpacing: '-0.02em', color: T.textLight }}>Your customers are asking AI — not just Google.</h3>
+            <p style={{ fontSize: '0.925rem', color: T.textLightMuted, lineHeight: 1.75, maxWidth: '480px' }}>ChatGPT, Gemini, and Perplexity are now the first stop for millions of local buying decisions. Our GEO-optimized markup is purpose-built to make your business the answer those AI engines surface — before your competitors even know the game has changed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── TESTIMONIALS (hidden — uncomment when reviews are ready) ────────────
+// const testimonials = [ ... ];
+// function Testimonials({ T }) { ... }
+
+// ─── FAQ ─────────────────────────────────────────────────────────────────
+const faqItems = [
+  { q: 'How long does it take to build my site?', a: '48 hours from the moment we complete your onboarding call. We move fast because your business can\'t afford to wait.' },
+  { q: 'Do I own my website?', a: 'Yes — fully. The domain, the code, the content. Everything is yours. If you ever decide to move on, we hand over every file, no questions asked.' },
+  { q: 'What if I want to cancel?', a: 'Cancel anytime with no penalty. We operate month-to-month because we believe the only way to keep your business is to keep earning it.' },
+  { q: 'What is GEO optimization — and why does it matter?', a: 'GEO (Generative Engine Optimization) is the practice of structuring your content so AI search engines like ChatGPT, Gemini, and Perplexity surface your business as the answer to local queries. It\'s the new frontier of search — and most agencies haven\'t caught up yet.' },
+  { q: 'Will my site look good on mobile?', a: 'Every site we build is mobile-first by default. Over 60% of local searches happen on phones — we design for that reality from day one.' },
+  { q: "What's included in the monthly retainer?", a: 'Ongoing content updates, performance monitoring, security patching, unlimited minor edits, and direct access to Bret. No ticketing systems, no wait queues — just fast, personal service.' },
+];
+
+function FAQ({ onNav, T }) {
+  const [open, setOpen] = React.useState(null);
+  return (
+    <section id="faq" data-screen-label="FAQ" style={{ background: T.bgSection, padding: '112px 0' }}>
+      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div className="reveal"><SectionLabel T={T}>FAQ</SectionLabel></div>
+          <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.6rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.028em', color: T.text }}>
+            Questions we get all the time.
+          </h2>
+        </div>
+        <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {faqItems.map((item, i) => (
+            <FAQItem key={i} {...item} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} T={T} />
+          ))}
+        </div>
+        <div className="reveal" style={{ textAlign: 'center', marginTop: '52px' }}>
+          <p style={{ fontSize: '0.95rem', color: T.textMuted, marginBottom: '20px' }}>Still have questions? Bret answers personally.</p>
+          <BtnPrimary T={T} onClick={() => onNav('contact')} style={{ padding: '14px 32px' }}>
+            Book a Free Consultation →
+          </BtnPrimary>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQItem({ q, a, isOpen, onToggle, T }) {
+  const [h, setH] = React.useState(false);
+  return (
+    <div onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
+      background: T.cardBg, border: `1px solid ${isOpen ? T.accentBorder : h ? T.accentBorder : T.border}`,
+      borderRadius: '12px', overflow: 'hidden',
+      boxShadow: isOpen ? `0 4px 24px rgba(0,0,0,0.1), 0 0 0 1px ${T.accentBorder}` : 'none',
+      transition: 'all .25s cubic-bezier(.4,0,.2,1)',
+    }}>
+      <button onClick={onToggle} style={{
+        width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px',
+        padding: '20px 24px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left',
+      }}>
+        <span style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '0.975rem', fontWeight: 700, color: T.text, lineHeight: 1.4 }}>{q}</span>
+        <span style={{
+          width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0,
+          background: isOpen ? T.accent : T.accentDim, border: `1px solid ${T.accentBorder}`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: isOpen ? '#080f1a' : T.accent, transition: 'all .22s',
+        }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .22s' }}>
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </span>
+      </button>
+      {isOpen && (
+        <div style={{ padding: '0 24px 22px', animation: 'faqOpen .2s cubic-bezier(.4,0,.2,1)' }}>
+          <p style={{ fontSize: '0.9rem', color: T.textMuted, lineHeight: 1.75 }}>{a}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── CONTACT ─────────────────────────────────────────────────────────────
+function Contact({ T }) {
+  const [form, setForm] = React.useState({ name: '', business: '', email: '', phone: '' });
+  const [submitted, setSubmitted] = React.useState(false);
+  const [focused, setFocused] = React.useState(null);
+  const [sending, setSending] = React.useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ access_key: '0a651aa6-3a0a-4611-b177-338884f1da8a', subject: 'New Consultation Request — Digital Downtown Main', from_name: form.name, ...form }),
+      });
+      const data = await res.json();
+      if (data.success) setSubmitted(true);
+      else alert('Something went wrong. Please call us at 314-753-2893.');
+    } catch (err) {
+      alert('Something went wrong. Please call us at 314-753-2893.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const fields = ['name', 'business', 'email', 'phone'];
+  const filled = fields.filter(f => form[f].trim() !== '').length;
+  const progress = (filled / fields.length) * 100;
+  const benefits = ['No contracts — cancel anytime', 'Live site in 48 hours', 'Unlimited minor edits included', 'Dedicated St. Louis support'];
+  const inputStyle = id => ({
+    background: focused === id ? '#fff' : '#f4f7fb',
+    border: `1px solid ${focused === id ? T.accent : 'rgba(0,0,0,0.12)'}`,
+    borderRadius: '8px', color: T.textLight,
+    fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '0.95rem',
+    padding: '13px 16px', outline: 'none', width: '100%',
+    boxShadow: focused === id ? `0 0 0 3px ${T.accentDim}` : 'none',
+    transition: 'all .22s',
+  });
+
+  return (
+    <section id="contact" data-screen-label="Contact" style={{ padding: '112px 0', background: T.bgLight, color: T.textLight }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '72px', alignItems: 'start' }}>
+          <div>
+            <div className="reveal"><SectionLabel T={T}>Let's Build</SectionLabel></div>
+            <h2 className="reveal reveal-delay-1" style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: 'clamp(1.8rem,3.5vw,2.6rem)', fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.025em', marginBottom: '18px', color: T.textLight }}>
+              Ready to claim your digital storefront in St. Louis?
+            </h2>
+            <p className="reveal reveal-delay-2" style={{ fontSize: '1rem', color: T.textLightMuted, lineHeight: 1.72, marginBottom: '32px' }}>
+              Tell us about your business and we'll show you exactly how we'd build your local lead-generation machine. Live within 48 hours of onboarding.
+            </p>
+            <ul className="reveal reveal-delay-3" style={{ display: 'flex', flexDirection: 'column', gap: '11px', marginBottom: '36px' }}>
+              {benefits.map((b, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: T.textLightMuted }}>
+                  <span style={{ width: '20px', height: '20px', borderRadius: '50%', background: T.accentDim, border: `1px solid ${T.accentBorder}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={T.accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <div className="reveal" style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden', border: `1px solid rgba(0,0,0,0.08)`, marginBottom: '32px', boxShadow: '0 4px 28px rgba(0,0,0,0.08)' }}>
+              <img src="assets/hero.jpg" alt="St. Louis" style={{ width: '100%', height: '180px', objectFit: 'cover', objectPosition: 'center 40%' }} />
+              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '28px 20px 14px', fontSize: '0.82rem', fontWeight: 600, color: 'rgba(255,255,255,0.92)', background: 'linear-gradient(to top, rgba(8,15,26,0.88) 0%, transparent 100%)' }}>
+                Your business. Our expertise. Zero stress.
+              </div>
+            </div>
+            <address style={{ borderTop: `1px solid rgba(0,0,0,0.09)`, paddingTop: '22px', fontSize: '0.875rem', color: T.textLightMuted, lineHeight: 1.85, fontStyle: 'normal' }}>
+              <strong style={{ color: T.textLight, display: 'block', marginBottom: '4px' }}>Digital Downtown Main</strong>
+              St. Louis, MO<br />
+              <a href="tel:3147532893" style={{ color: T.accent }}>314-753-2893</a><br />
+              <a href="mailto:bret@digitaldowntownmain.com" style={{ color: T.accent }}>bret@digitaldowntownmain.com</a><br />
+              Mon–Fri, 8:30am – 5:30pm CT
+            </address>
+          </div>
+
+          <div className="contact-form-col reveal reveal-delay-2" style={{ background: '#ffffff', border: `1px solid rgba(0,0,0,0.08)`, borderRadius: '22px', padding: '44px 38px', boxShadow: '0 4px 32px rgba(0,0,0,0.09)', position: 'sticky', top: 'calc(72px + 24px)' }}>
+            {submitted ? (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '2rem 1rem', gap: '16px', minHeight: '340px', justifyContent: 'center' }}>
+                <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: T.accentDim, border: `1px solid ${T.accentBorder}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={T.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.6rem', fontWeight: 700, color: T.textLight }}>You're on our radar!</h3>
+                <p style={{ color: T.textLightMuted, fontSize: '1rem', lineHeight: 1.65, maxWidth: '300px' }}>Thanks for reaching out. We'll be in touch within one business day to talk about your St. Louis storefront.</p>
+              </div>
+            ) : (
+              <form style={{ display: 'flex', flexDirection: 'column', gap: '0' }} onSubmit={handleSubmit}>
+                <div style={{ marginBottom: '24px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <h3 style={{ fontFamily: "'Plus Jakarta Sans',Arial,sans-serif", fontSize: '1.2rem', fontWeight: 700, color: T.textLight }}>Book Your Free Consultation</h3>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: T.accent }}>{filled}/{fields.length}</span>
+                  </div>
+                  <div style={{ height: '3px', background: 'rgba(0,0,0,0.08)', borderRadius: '100px', overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${progress}%`, background: `linear-gradient(to right, ${T.accent}, ${T.accentHover})`, borderRadius: '100px', transition: 'width .35s cubic-bezier(.4,0,.2,1)' }} />
+                  </div>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '22px' }}>
+                  {[
+                    { id: 'name', label: 'Your Name', placeholder: 'Jane Smith', type: 'text' },
+                    { id: 'business', label: 'Business Name', placeholder: "Smith's Auto Detail", type: 'text' },
+                    { id: 'email', label: 'Email Address', placeholder: 'jane@yourbusiness.com', type: 'email' },
+                    { id: 'phone', label: 'Phone Number', placeholder: '(314) 000-0000', type: 'tel' },
+                  ].map(f => (
+                    <div key={f.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <label style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: T.textLightMuted }}>{f.label}</label>
+                      <input type={f.type} placeholder={f.placeholder} value={form[f.id]}
+                        onChange={e => setForm({ ...form, [f.id]: e.target.value })}
+                        onFocus={() => setFocused(f.id)} onBlur={() => setFocused(null)}
+                        style={inputStyle(f.id)} />
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', padding: '10px 14px', background: T.accentDim, border: `1px solid ${T.accentBorder}`, borderRadius: '8px' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22c55e', flexShrink: 0, animation: 'pulseDot 1.8s infinite' }} />
+                  <span style={{ fontSize: '0.8rem', color: T.textLightMuted, fontWeight: 500 }}>Avg. response time: <strong style={{ color: T.textLight }}>under 2 hours</strong></span>
+                </div>
+                <BtnPrimary T={T} type="submit" disabled={sending} style={{ width: '100%', padding: '15px 28px', fontSize: '0.975rem' }}>
+                  {sending ? 'Sending…' : 'Send My Free Consultation Request →'}
+                </BtnPrimary>
+                <p style={{ fontSize: '0.78rem', color: 'rgba(13,26,38,0.4)', textAlign: 'center', marginTop: '10px' }}>No spam, ever. We'll reach out within one business day.</p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── FOOTER ──────────────────────────────────────────────────────────────
+function Footer({ onNav, T }) {
+  const links = [{ id: 'services', label: 'Services' }, { id: 'how', label: 'How It Works' }, { id: 'about', label: 'About' }, { id: 'stats', label: 'The Data' }, { id: 'portfolio', label: 'Portfolio' }, { id: 'faq', label: 'FAQ' }, { id: 'contact', label: 'Contact' }];
+  return (
+    <footer style={{ background: '#0a1628', borderTop: '1px solid rgba(255,255,255,0.07)', padding: '52px 0 36px' }}>
+      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 28px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px', marginBottom: '36px' }}>
+          <img src="assets/logo.jpg" alt="Digital Downtown Main" style={{ height: '40px', borderRadius: '50%' }} />
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+            {links.map(l => (
+              <a key={l.id} href="#" onClick={e => { e.preventDefault(); onNav(l.id); }}
+                style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.4)', transition: 'color .2s' }}
+                onMouseEnter={e => e.target.style.color = '#21c3d8'}
+                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}>{l.label}</a>
+            ))}
+          </div>
+        </div>
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '28px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+          <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.28)' }}>© 2025 Digital Downtown Main. St. Louis, MO.</p>
+          <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.28)' }}>
+            <a href="tel:3147532893" style={{ color: 'rgba(255,255,255,0.28)' }} onMouseEnter={e => e.target.style.color='#21c3d8'} onMouseLeave={e => e.target.style.color='rgba(255,255,255,0.28)'}>314-753-2893</a>
+            {' · '}
+            <a href="mailto:bret@digitaldowntownmain.com" style={{ color: 'rgba(255,255,255,0.28)' }} onMouseEnter={e => e.target.style.color='#21c3d8'} onMouseLeave={e => e.target.style.color='rgba(255,255,255,0.28)'}>bret@digitaldowntownmain.com</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ─── STICKY CTA ───────────────────────────────────────────────────────────
+function StickyCTA({ onNav, T }) {
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    const fn = () => setVisible(window.scrollY > window.innerHeight * 0.8);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  return (
+    <div style={{ position: 'fixed', bottom: '28px', right: '28px', zIndex: 999, opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(16px)', transition: 'all .35s cubic-bezier(.4,0,.2,1)', pointerEvents: visible ? 'auto' : 'none' }}>
+      <button onClick={() => onNav('contact')} style={{
+        display: 'flex', alignItems: 'center', gap: '8px',
+        fontFamily: "'DM Sans',Arial,sans-serif", fontSize: '0.88rem', fontWeight: 700,
+        color: '#080f1a', background: T.accent, border: 'none',
+        padding: '12px 22px', borderRadius: '100px', cursor: 'pointer',
+        boxShadow: `0 4px 24px ${T.accentGlow}, 0 2px 8px rgba(0,0,0,0.25)`,
+        transition: 'all .22s',
+      }}
+        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = T.accentHover; }}
+        onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.background = T.accent; }}>
+        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#080f1a', animation: 'pulseDot 1.8s infinite' }} />
+        Book a Free Consultation
+      </button>
+    </div>
+  );
+}
+
+// ─── TWEAKS ──────────────────────────────────────────────────────────────
+function TweaksPanel({ tweaks, setTweaks, visible }) {
+  if (!visible) return null;
+  const Opt = ({ val, label, cur, onChange }) => (
+    <button onClick={() => onChange(val)} style={{
+      padding: '7px 12px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer',
+      background: cur === val ? '#21c3d8' : 'rgba(255,255,255,0.07)',
+      color: cur === val ? '#080f1a' : 'rgba(255,255,255,0.7)',
+      border: cur === val ? 'none' : '1px solid rgba(255,255,255,0.1)',
+      transition: 'all .18s',
+    }}>{label}</button>
+  );
+  const row = (label, children) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <label style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)' }}>{label}</label>
+      {children}
+    </div>
+  );
+  return (
+    <div style={{ position: 'fixed', bottom: '28px', left: '28px', zIndex: 1100, background: 'rgba(8,15,26,0.96)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '20px', width: '240px', boxShadow: '0 8px 48px rgba(0,0,0,0.6)', animation: 'slidIn .3s cubic-bezier(.4,0,.2,1)' }}>
+      <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', marginBottom: '16px' }}>Tweaks</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {row('Theme', (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {[['dark', 'Midnight Blueprint'], ['light', 'Pearl & Ink'], ['contrast', 'Bold Horizon']].map(([v, l]) => (
+              <Opt key={v} val={v} label={l} cur={tweaks.theme} onChange={v => setTweaks({ ...tweaks, theme: v })} />
+            ))}
+          </div>
+        ))}
+        {row('Hero Style', (
+          <div style={{ display: 'flex', gap: '6px' }}>
+            {[['arch', 'Arch Photo'], ['gradient', 'Gradient']].map(([v, l]) => (
+              <Opt key={v} val={v} label={l} cur={tweaks.heroStyle} onChange={v => setTweaks({ ...tweaks, heroStyle: v })} />
+            ))}
+          </div>
+        ))}
+        {row('Animations', (
+          <div style={{ display: 'flex', gap: '6px' }}>
+            <Opt val={true} label="On" cur={tweaks.animationsEnabled} onChange={v => setTweaks({ ...tweaks, animationsEnabled: v })} />
+            <Opt val={false} label="Reduced" cur={tweaks.animationsEnabled} onChange={v => setTweaks({ ...tweaks, animationsEnabled: v })} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── APP ─────────────────────────────────────────────────────────────────
+function App() {
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('ddm_tweaks') || 'null'); } catch (e) { return null; } })();
+  const [tweaks, setTweaks] = React.useState(saved || TWEAK_DEFAULTS);
+  const [tweaksVisible, setTweaksVisible] = React.useState(false);
+
+  React.useEffect(() => { localStorage.setItem('ddm_tweaks', JSON.stringify(tweaks)); }, [tweaks]);
+  React.useEffect(() => {
+    const pos = localStorage.getItem('ddm_scroll');
+    if (pos) window.scrollTo(0, parseInt(pos));
+    const fn = () => localStorage.setItem('ddm_scroll', window.scrollY);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  React.useEffect(() => {
+    const handler = e => {
+      if (e.data?.type === '__activate_edit_mode') setTweaksVisible(true);
+      if (e.data?.type === '__deactivate_edit_mode') setTweaksVisible(false);
+    };
+    window.addEventListener('message', handler);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', handler);
+  }, []);
+  React.useEffect(() => {
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweaks }, '*');
+  }, [tweaks]);
+
+  useScrollReveal();
+  const T = THEMES[tweaks.theme] || THEMES.light;
+  const scrollTo = id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+  };
+
+  return (
+    <div style={{ background: T.bg, color: T.text, fontFamily: "'DM Sans',Arial,sans-serif" }}>
+      <Nav onNav={scrollTo} T={T} />
+      <Hero onNav={scrollTo} T={T} heroStyle={tweaks.heroStyle} />
+      <LogoStrip T={T} />
+      <Services T={T} />
+      <HowItWorks onNav={scrollTo} T={T} />
+      <About onNav={scrollTo} T={T} />
+      <Stats T={T} />
+      <Portfolio onNav={scrollTo} T={T} />
+      {/* <Testimonials T={T} /> — uncomment when real client reviews are ready */}
+      <FAQ onNav={scrollTo} T={T} />
+      <Contact T={T} />
+      <Footer onNav={scrollTo} T={T} />
+      <StickyCTA onNav={scrollTo} T={T} />
+      <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} visible={tweaksVisible} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
