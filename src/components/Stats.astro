@@ -1,0 +1,101 @@
+---
+const stats = [
+  {
+    number: 46, suffix: '%', label: 'Local Intent',
+    desc: 'Almost half of all Google searches have local intent — your customers are already looking for you in St. Louis.',
+    featured: false,
+  },
+  {
+    number: 97, suffix: '%', label: 'Search First',
+    desc: '97% of consumers search online to find a local business before making any buying decision.',
+    featured: true,
+  },
+  {
+    number: 3, suffix: 'x', label: 'Conversion Lift',
+    desc: 'Hyper-local sites convert at 3x the rate of generic websites. Location context is a proven conversion multiplier.',
+    featured: false,
+  },
+];
+---
+
+<section id="stats" style="padding:112px 0 48px;background:var(--bg-light);">
+  <div style="max-width:1160px;margin:0 auto;padding:0 28px;">
+
+    <div class="reveal"><span class="section-label">The Data</span></div>
+    <h2 class="reveal reveal-delay-1" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:clamp(1.8rem,3.5vw,2.85rem);font-weight:800;line-height:1.1;letter-spacing:-0.028em;margin-bottom:18px;color:var(--text);">
+      Why local search is the<br />highest-leverage move you can make.
+    </h2>
+
+    <div class="stats-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;">
+      {stats.map((s, i) => (
+        <div
+          class={`reveal reveal-delay-${i + 1} stat-card${s.featured ? ' featured' : ''}`}
+          data-target={s.number}
+        >
+          <div class="stat-top-line"></div>
+          <div class="stat-number">
+            <span class="stat-count">0</span><span class="stat-suffix">{s.suffix}</span>
+          </div>
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">{s.label}</div>
+          <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.65;">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stat-card {
+    background: #ffffff; border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 20px; padding: 52px 36px 42px;
+    text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    transition: all .28s cubic-bezier(.4,0,.2,1);
+  }
+  .stat-card.featured {
+    background: linear-gradient(145deg, #fff, var(--accent-dim));
+    border-color: var(--accent-border);
+  }
+  .stat-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.13), 0 0 0 1px var(--accent-border);
+    transform: translateY(-8px);
+  }
+  .stat-top-line {
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,0.06), transparent);
+  }
+  .stat-card.featured .stat-top-line {
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+  }
+  .stat-number {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: clamp(3.8rem,6.5vw,5.8rem); font-weight: 900;
+    letter-spacing: -0.055em; line-height: 1;
+    color: var(--text); margin-bottom: 8px;
+  }
+  .stat-suffix { color: var(--accent); font-size: 0.6em; }
+</style>
+
+<script>
+  const cards = document.querySelectorAll('.stat-card[data-target]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target;
+      const target = parseInt(card.dataset.target || '0');
+      const countEl = card.querySelector('.stat-count');
+      if (!countEl) return;
+      obs.unobserve(card);
+      let start = null;
+      const duration = 1800;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / duration, 1);
+        countEl.textContent = String(Math.floor((1 - Math.pow(1 - p, 3)) * target));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  cards.forEach(c => obs.observe(c));
+</script>

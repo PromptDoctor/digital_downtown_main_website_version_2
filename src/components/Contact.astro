@@ -1,0 +1,60 @@
+---
+import ContactForm from './ContactForm.tsx';
+
+const benefits = [
+  'No contracts — cancel anytime',
+  'Live site in 48 hours',
+  'Unlimited minor edits included',
+  'Dedicated St. Louis support',
+];
+---
+
+<section id="contact" style="padding:112px 0;background:var(--bg-light);">
+  <div style="max-width:1160px;margin:0 auto;padding:0 28px;">
+    <div class="contact-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;">
+
+      <!-- Left: copy + address -->
+      <div>
+        <div class="reveal"><span class="section-label">Let's Build</span></div>
+        <h2 class="reveal reveal-delay-1" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.12;letter-spacing:-0.025em;margin-bottom:18px;color:var(--text);">
+          Ready to claim your digital storefront in St. Louis?
+        </h2>
+        <p class="reveal reveal-delay-2" style="font-size:1rem;color:var(--text-muted);line-height:1.72;margin-bottom:32px;">
+          Tell us about your business and we'll show you exactly how we'd build your local lead-generation machine. Live within 48 hours of onboarding.
+        </p>
+
+        <ul class="reveal reveal-delay-3" style="display:flex;flex-direction:column;gap:11px;margin-bottom:36px;">
+          {benefits.map(b => (
+            <li style="display:flex;align-items:center;gap:12px;font-size:0.9rem;color:var(--text-muted);">
+              <span style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {b}
+            </li>
+          ))}
+        </ul>
+
+        <div class="reveal" style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);margin-bottom:32px;box-shadow:0 4px 28px rgba(0,0,0,0.08);">
+          <img src="/assets/hero.jpg" alt="St. Louis skyline" style="width:100%;height:180px;object-fit:cover;object-position:center 40%;" />
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 20px 14px;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.92);background:linear-gradient(to top,rgba(8,15,26,0.88) 0%,transparent 100%);">
+            Your business. Our expertise. Zero stress.
+          </div>
+        </div>
+
+        <address style="border-top:1px solid rgba(0,0,0,0.09);padding-top:22px;font-size:0.875rem;color:var(--text-muted);line-height:1.85;font-style:normal;">
+          <strong style="color:var(--text);display:block;margin-bottom:4px;">Digital Downtown Main</strong>
+          St. Louis, MO<br />
+          <a href="tel:3147532893" style="color:var(--accent);">314-753-2893</a><br />
+          <a href="mailto:brett@digitaldowntownmain.com" style="color:var(--accent);">brett@digitaldowntownmain.com</a><br />
+          Mon–Fri, 8:30am – 5:30pm CT
+        </address>
+      </div>
+
+      <!-- Right: form island -->
+      <div class="contact-form-col reveal reveal-delay-2" style="background:#ffffff;border:1px solid rgba(0,0,0,0.08);border-radius:22px;padding:44px 38px;box-shadow:0 4px 32px rgba(0,0,0,0.09);position:sticky;top:calc(72px + 24px);">
+        <ContactForm client:load />
+      </div>
+
+    </div>
+  </div>
+</section>

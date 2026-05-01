@@ -1,0 +1,62 @@
+---
+import Timeline from './Timeline.astro';
+
+const steps = [
+  {
+    num: '01', title: 'Free Consultation',
+    desc: 'A focused 15-minute call. We learn your business, your market, and your goals. Zero pitch, zero pressure.',
+    icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  },
+  {
+    num: '02', title: 'We Build',
+    desc: 'Hand-coded, GEO-optimized, and conversion-ready. Your site goes from blueprint to live in 48 hours flat.',
+    icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  },
+  {
+    num: '03', title: 'You Grow',
+    desc: 'Your site goes live and starts pulling in leads. We handle updates, monitoring, and optimization — every month, no exceptions.',
+    icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  },
+];
+---
+
+<section id="how" style="background:var(--bg-light);padding:112px 0;">
+  <div style="max-width:1160px;margin:0 auto;padding:0 28px;">
+
+    <div style="text-align:center;margin-bottom:64px;">
+      <div class="reveal"><span class="section-label">The Process</span></div>
+      <h2 class="reveal reveal-delay-1" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:clamp(1.8rem,3.5vw,2.85rem);font-weight:800;line-height:1.1;letter-spacing:-0.028em;color:var(--text);">
+        From conversation to customers<br />in three steps.
+      </h2>
+    </div>
+
+    <div class="how-steps reveal" style="display:flex;align-items:flex-start;position:relative;">
+      {steps.map((s, i) => (
+        <>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;">
+            <div style="width:80px;height:80px;border-radius:50%;margin-bottom:24px;background:linear-gradient(135deg,var(--accent),var(--accent-hover));display:flex;align-items:center;justify-content:center;color:#080f1a;box-shadow:0 8px 32px var(--accent-glow);position:relative;z-index:1;" set:html={s.icon}></div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">{s.num}</div>
+            <h3 style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em;">{s.title}</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.7;max-width:240px;">{s.desc}</p>
+          </div>
+          {i < steps.length - 1 && (
+            <div class="how-connector" style="flex-shrink:0;width:80px;margin-top:40px;display:flex;align-items:center;">
+              <div style="flex:1;height:2px;background:linear-gradient(to right,var(--accent),var(--accent-border));border-radius:2px;"></div>
+              <svg width="10" height="10" viewBox="0 0 10 10" style="flex-shrink:0;">
+                <polygon points="0,2 8,5 0,8" fill="var(--accent)" />
+              </svg>
+            </div>
+          )}
+        </>
+      ))}
+    </div>
+
+    <Timeline />
+
+    <div class="reveal" style="text-align:center;margin-top:52px;">
+      <a href="#contact" class="btn-primary" style="padding:16px 40px;font-size:1rem;">
+        Start with a Free Consultation →
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import FAQAccordion from './FAQAccordion.tsx';
+---
+
+<section id="faq" style="background:var(--bg-section);padding:112px 0;">
+  <div style="max-width:800px;margin:0 auto;padding:0 28px;">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="reveal"><span class="section-label">FAQ</span></div>
+      <h2 class="reveal reveal-delay-1" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-0.028em;color:var(--text);">
+        Questions we get all the time.
+      </h2>
+    </div>
+
+    <div class="reveal">
+      <FAQAccordion client:load />
+    </div>
+
+    <div class="reveal" style="text-align:center;margin-top:52px;">
+      <p style="font-size:0.95rem;color:var(--text-muted);margin-bottom:20px;">
+        Still have questions? Brett answers personally.
+      </p>
+      <a href="#contact" class="btn-primary" style="padding:14px 32px;">
+        Book a Free Consultation →
+      </a>
+    </div>
+
+  </div>
+</section>

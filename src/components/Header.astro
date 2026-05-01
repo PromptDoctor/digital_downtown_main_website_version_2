@@ -1,0 +1,72 @@
+---
+import NavMobileMenu from './NavMobileMenu.tsx';
+---
+
+<header>
+  <nav id="site-nav" style="position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;background:var(--nav-bg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid transparent;transition:all .3s cubic-bezier(.4,0,.2,1);">
+    <div style="max-width:1160px;margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center;justify-content:space-between;">
+
+      <a href="#hero" aria-label="Digital Downtown Main home">
+        <img src="/assets/logo.jpg" alt="Digital Downtown Main" style="height:44px;width:auto;object-fit:contain;border-radius:50%;" />
+      </a>
+
+      <div class="desktop-nav" style="display:flex;align-items:center;gap:2px;">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#how" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#stats" class="nav-link">The Data</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-cta">Book a Consultation</a>
+      </div>
+
+      <NavMobileMenu client:load />
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-link {
+    display: block;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    padding: 8px 13px; border-radius: 8px;
+    background: transparent;
+    transition: all .2s;
+  }
+  .nav-link:hover { color:#fff; background:rgba(255,255,255,0.07); }
+
+  .nav-cta {
+    margin-left: 10px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 0.875rem; font-weight: 700;
+    color: #080f1a; background: var(--accent);
+    padding: 9px 20px; border-radius: 8px;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all .22s;
+  }
+  .nav-cta:hover { background: var(--accent-hover); }
+
+  #site-nav.scrolled {
+    background: var(--nav-bg-scrolled);
+    border-bottom-color: rgba(255,255,255,0.09);
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href')?.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+    });
+  });
+</script>

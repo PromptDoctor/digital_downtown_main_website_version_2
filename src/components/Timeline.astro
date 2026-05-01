@@ -1,0 +1,35 @@
+---
+const milestones = [
+  { time: 'Day 1',   title: 'Kickoff call',    desc: 'We learn your business and map the blueprint.' },
+  { time: 'Day 2',   title: 'Site built',      desc: 'Hand-coded and staged for your review.' },
+  { time: 'Day 3',   title: 'Live on the web', desc: "Deployed to Netlify's global edge network." },
+  { time: 'Week 2',  title: 'Indexed',         desc: 'Google and AI engines pick up your content.' },
+  { time: 'Month 2', title: 'Leads arrive',    desc: 'Organic local inquiries start coming in.', last: true },
+];
+---
+
+<div class="reveal" style="margin-top:72px;background:#ffffff;border:1px solid var(--border);border-radius:20px;padding:44px 40px;">
+  <p style="text-align:center;font-size:10.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:36px;">
+    What happens after you reach out
+  </p>
+  <div class="timeline-track" style="display:flex;align-items:flex-start;position:relative;">
+    {milestones.map((m, i) => (
+      <>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 8px;">
+          <div style={`width:36px;height:36px;border-radius:50%;background:${m.last ? 'var(--accent)' : 'var(--accent-dim)'};border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:8px;`}>
+            {m.last
+              ? <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080f1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              : <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;"></span>
+            }
+          </div>
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);">{m.time}</span>
+          <span style="font-size:0.85rem;font-weight:700;color:var(--text);">{m.title}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);line-height:1.5;">{m.desc}</span>
+        </div>
+        {!m.last && (
+          <div class="timeline-line" style="flex-shrink:0;width:32px;margin-top:18px;height:2px;background:linear-gradient(to right,var(--accent-dim),var(--accent-border));"></div>
+        )}
+      </>
+    ))}
+  </div>
+</div>

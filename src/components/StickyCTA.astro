@@ -1,0 +1,34 @@
+---
+---
+
+<div id="sticky-cta" style="position:fixed;bottom:28px;right:28px;z-index:999;opacity:0;transform:translateY(16px);transition:all .35s cubic-bezier(.4,0,.2,1);pointer-events:none;">
+  <a href="#contact" id="sticky-cta-btn" style="display:flex;align-items:center;gap:8px;font-family:'DM Sans',Arial,sans-serif;font-size:0.88rem;font-weight:700;color:#080f1a;background:var(--accent);padding:12px 22px;border-radius:100px;box-shadow:0 4px 24px var(--accent-glow),0 2px 8px rgba(0,0,0,0.25);transition:all .22s;text-decoration:none;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#080f1a;animation:pulseDot 1.8s infinite;flex-shrink:0;"></span>
+    Book a Free Consultation
+  </a>
+</div>
+
+<script>
+  const cta = document.getElementById('sticky-cta');
+  const btn = document.getElementById('sticky-cta-btn');
+
+  window.addEventListener('scroll', () => {
+    const visible = window.scrollY > window.innerHeight * 0.8;
+    if (cta) {
+      cta.style.opacity = visible ? '1' : '0';
+      cta.style.transform = visible ? 'translateY(0)' : 'translateY(16px)';
+      cta.style.pointerEvents = visible ? 'auto' : 'none';
+    }
+  }, { passive: true });
+
+  if (btn) {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'translateY(-2px)';
+      btn.style.background = 'var(--accent-hover)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'none';
+      btn.style.background = 'var(--accent)';
+    });
+  }
+</script>

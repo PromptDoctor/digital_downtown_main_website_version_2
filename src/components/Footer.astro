@@ -1,0 +1,44 @@
+---
+const links = [
+  { id: 'services',   label: 'Services' },
+  { id: 'how',        label: 'How It Works' },
+  { id: 'about',      label: 'About' },
+  { id: 'stats',      label: 'The Data' },
+  { id: 'portfolio',  label: 'Portfolio' },
+  { id: 'faq',        label: 'FAQ' },
+  { id: 'contact',    label: 'Contact' },
+];
+---
+
+<footer style="background:#0a1628;border-top:1px solid rgba(255,255,255,0.07);padding:52px 0 36px;">
+  <div style="max-width:1160px;margin:0 auto;padding:0 28px;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:36px;">
+      <img src="/assets/logo.jpg" alt="Digital Downtown Main" style="height:40px;border-radius:50%;" />
+      <nav style="display:flex;gap:20px;flex-wrap:wrap;">
+        {links.map(l => (
+          <a href={`#${l.id}`} class="footer-link">{l.label}</a>
+        ))}
+      </nav>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.28);">© 2025 Digital Downtown Main. St. Louis, MO.</p>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.28);">
+        <a href="tel:3147532893" class="footer-link">314-753-2893</a>
+        {' · '}
+        <a href="mailto:brett@digitaldowntownmain.com" class="footer-link">brett@digitaldowntownmain.com</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    transition: color .2s;
+  }
+  .footer-link:hover { color: #21c3d8; }
+</style>
